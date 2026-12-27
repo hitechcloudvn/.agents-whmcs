@@ -22,7 +22,7 @@ jobs:
   tag-and-release:
     name: Create Git tag and GitHub Release
     runs-on: ubuntu-latest
-    if: github.repository == 'hitechcloud-vietnam/.agents-whmcs'
+    if: github.repository == 'hitechcloudvn/.agents-whmcs'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -133,6 +133,20 @@ jobs:
 
           echo "body_path=${body_file}" >> "${GITHUB_OUTPUT}"
 
+      - name: Build source archive and checksums
+        id: assets
+        if: steps.version.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${{ steps.version.outputs.tag }}"
+          out="${RUNNER_TEMP}/dist"
+          mkdir -p "${out}"
+          name=".agents-whmcs-${tag}"
+          git archive --format=zip --prefix="${name}/" -o "${out}/${name}.zip" "${GITHUB_SHA}"
+          (cd "${out}" && sha256sum "${name}.zip" > SHA256SUMS)
+          echo "dir=${out}" >> "${GITHUB_OUTPUT}"
+
       - name: Create GitHub Release
         if: steps.version.outputs.skip != 'true'
         uses: softprops/action-gh-release@v2
@@ -140,6 +154,9 @@ jobs:
           tag_name: ${{ steps.version.outputs.tag }}
           name: Release ${{ steps.version.outputs.tag }}
           body_path: ${{ steps.release_body.outputs.body_path }}
+          files: |
+            ${{ steps.assets.outputs.dir }}/*.zip
+            ${{ steps.assets.outputs.dir }}/SHA256SUMS
           generate_release_notes: false
           make_latest: true
         env:
