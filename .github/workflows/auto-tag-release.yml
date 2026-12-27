@@ -142,7 +142,7 @@ jobs:
           tag="${{ steps.version.outputs.tag }}"
           out="${RUNNER_TEMP}/dist"
           mkdir -p "${out}"
-          name=".agents-whmcs-${tag}"
+          name="agents-whmcs-${tag}"  # no leading dot: GitHub renames such assets to "default.*"
           git archive --format=zip --prefix="${name}/" -o "${out}/${name}.zip" "${GITHUB_SHA}"
           (cd "${out}" && sha256sum "${name}.zip" > SHA256SUMS)
           echo "dir=${out}" >> "${GITHUB_OUTPUT}"
