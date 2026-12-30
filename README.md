@@ -88,4 +88,4 @@ separately agreed in writing. All third-party trademarks belong to their respect
 
 ## Project documents
 
-[License](LICENSE.md) · [Commercial licence](COMMERCIAL-LICENSE.md) · [Notices](NOTICE) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md)
+[License](LICENSE.md) · [Commercial licence](COMMERCIAL-LICENSE.md) · [Notices](NOTICE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md)
