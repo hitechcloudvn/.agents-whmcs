@@ -87,4 +87,4 @@ về chủ sở hữu của nhãn hiệu đó.
 
 ## Tài liệu dự án
 
-[Giấy phép](LICENSE.md) · [Giấy phép thương mại](COMMERCIAL-LICENSE.md) · [Thông báo pháp lý](NOTICE) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md)
+[Giấy phép](LICENSE.md) · [Giấy phép thương mại](COMMERCIAL-LICENSE.md) · [Thông báo pháp lý](NOTICE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md)
